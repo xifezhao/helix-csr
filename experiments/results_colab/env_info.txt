@@ -1,0 +1,23 @@
+=== DATE ===
+Fri Dec 25 08:43:14 AM UTC 2026
+=== UNAME ===
+Linux f6cb786a2aea 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+=== LSCPU ===
+CPU(s):                                  8
+Model name:                              AMD EPYC 7B12
+Thread(s) per core:                      2
+Core(s) per socket:                      4
+Socket(s):                               1
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                2 MiB (4 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node0 CPU(s):                       0-7
+Vulnerability L1tf:                      Not affected
+=== MEMORY ===
+               total        used        free      shared  buff/cache   available
+Mem:            50Gi       1.3Gi        47Gi       2.5Mi       2.7Gi        49Gi
+Swap:             0B          0B          0B
+=== COMPILER ===
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+cmake version 3.31.10

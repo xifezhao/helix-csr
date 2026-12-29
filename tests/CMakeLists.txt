@@ -1,0 +1,7 @@
+add_executable(helix_csr_smoke_test smoke_test.cpp)
+target_link_libraries(helix_csr_smoke_test PRIVATE helix_csr_runtime)
+add_test(NAME SmokeTest COMMAND helix_csr_smoke_test)
+
+add_executable(helix_csr_snapshot_test snapshot_consistency_test.cpp)
+target_link_libraries(helix_csr_snapshot_test PRIVATE helix_csr_runtime)
+add_test(NAME SnapshotConsistencyTest COMMAND helix_csr_snapshot_test)
