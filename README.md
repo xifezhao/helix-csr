@@ -1,12 +1,13 @@
 # HELIX-CSR: Scalable Tiered Adjacency Storage for Irregular Updates in Dynamic Temporal Graphs
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Status: Under Review](https://img.shields.io/badge/Manuscript-Under%20Peer%20Review-orange.svg)](#manuscript-status)
 
-This repository contains the official implementation and artifact evaluation package for the paper:
+> **Manuscript Status:** This repository provides the open-source implementation, benchmark scripts, archived experimental CSVs, and publication figures accompanying the manuscript submitted to *IEEE Transactions on Computers* (Special Issue, Manuscript ID: `TCSI-2026-07-0808`). **The manuscript is currently under peer review (Major Revision) and has not yet been accepted or published.** Final metadata and citation details will be updated upon editorial decision.
 
-> **HELIX-CSR: Scalable Tiered Adjacency Storage for Irregular Updates in Dynamic Temporal Graphs**
-> Xiaofei Zhao, Fanglin Guo, Hua Wang, and Li Gao
-> *IEEE Transactions on Computers*, 2026.
+> **HELIX-CSR: Scalable Tiered Adjacency Storage for Irregular Updates in Dynamic Temporal Graphs**  
+> Xiaofei Zhao, Fanglin Guo, Hua Wang, and Li Gao  
+> *Submitted to IEEE Transactions on Computers (Under Review, Major Revision)*
 
 ---
 
@@ -16,10 +17,10 @@ HELIX-CSR is a high-performance in-memory dynamic graph storage engine designed 
 
 ### Key Features
 
-- **Lock-Free Concurrent Ingestion**: A hysteresis routing mechanism dynamically decouples bursty updates via O(1) micro-logs (Tier-2) from sparse updates absorbed by a cache-friendly Chunked PMA (Tier-1).
-- **Zero-Wait Temporal Queries**: Window-level Copy-On-Write (COW) with Read-Copy-Update (RCU) semantics ensures temporal range queries execute on immutable snapshots with deterministic latency.
-- **Strictly Bounded Memory**: Background multiway merge maintains physical memory redundancy below 1.35×.
-- **Near-Linear Scalability**: Sustains 2.2×10⁶ edges/sec under extreme power-law distributions, scaling near-linearly from 1 to 64 threads.
+- **Adaptive Hysteresis-Routed Ingestion**: A logical-bucket EWMA hysteresis router dynamically decouples bursty hot updates via O(1) Tier-2 micro-logs from cold updates absorbed by a compact Tier-1 Dual-Axis `[τ_min, τ_max]` Fenced Chunked PMA.
+- **Zero-Wait Temporal Queries & Safe Reclamation**: Reverse-order RCU reads with Epoch-Coupled Deferred `DelIndex` Reclamation guarantee strict Snapshot Isolation without resurrecting deleted edges.
+- **Compact Physical Memory Layout**: 24-byte `TemporalEdge` records with geometric chunk sizing (`4 → 16 → 64 → 256`) keep physical memory tightly bounded (0.98 GB on 10M StackOverflow; 13.68 GB on 100M Twitter-2010 on a 50 GiB RAM server).
+- **Strong Real-World Performance**: Up to 18.37 M edges/s ingestion throughput (8 vCPUs), up to 6.2× lower P99 temporal query latency vs. RadixGraph, and 0.79 µs P99 update visibility latency.
 
 ---
 

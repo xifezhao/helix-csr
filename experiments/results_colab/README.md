@@ -1,6 +1,8 @@
 # Archived Raw Experimental Results (`results_colab`)
 
-All experiments in *HELIX-CSR: Scalable Tiered Adjacency Storage for Irregular Updates in Dynamic Temporal Graphs* (IEEE TC, TCSI-2026-07-0808) were executed in isolated OS processes on a dedicated **50 GiB RAM AMD EPYC 7B12 (8 vCPUs)** Ubuntu 24.04.2 LTS server (`env_info.txt`).
+> **Note:** The accompanying manuscript (*IEEE Transactions on Computers*, `TCSI-2026-07-0808`) is currently **under peer review (Major Revision)** and has not yet been accepted or published.
+
+All experiments in *HELIX-CSR: Scalable Tiered Adjacency Storage for Irregular Updates in Dynamic Temporal Graphs* were executed in isolated OS processes on a dedicated **50 GiB RAM AMD EPYC 7B12 (8 vCPUs)** Ubuntu 24.04.2 LTS server (`env_info.txt`).
 
 | File | Experiment | Corresponding Paper Location |
 | :--- | :--- | :--- |
