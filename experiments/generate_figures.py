@@ -69,8 +69,10 @@ STYLE = {
     "w/o-Hysteresis":      {"color": "#4D4D4D", "ls": ":",  "mk": "D"},
 }
 
-BASE = "github/helix-csr/experiments/results_colab"
-OUT = "figures"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT = os.path.dirname(SCRIPT_DIR)
+BASE = os.path.join(SCRIPT_DIR, "results_colab")
+OUT = os.path.join(REPO_ROOT, "figures")
 os.makedirs(OUT, exist_ok=True)
 
 
